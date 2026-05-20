@@ -1,0 +1,1 @@
+import{Dn as e,On as t}from"./index-CRvfG_T5.js";var n=(n,r)=>t.lang.round(e.parse(n)[r]);export{n as t};
