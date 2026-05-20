@@ -1,0 +1,122 @@
+/* Pipeline Panel - Right sidebar for pipeline visualization */
+.pipeline-panel {
+  width: 360px;
+  min-width: 360px;
+  border-left: 1px solid var(--border, #2d1f4e);
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--surface, #160f29);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.pipeline-panel__title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--glow, #e0aaff);
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border, #2d1f4e);
+}
+
+.pipeline-panel__nodes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.pipeline-panel__node-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Individual pipeline node */
+.pipeline-node {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border, #2d1f4e);
+  background: var(--bg, #0b0713);
+  transition: border-color 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Status variants */
+.pipeline-node--pending {
+  border-color: var(--border, #2d1f4e);
+  opacity: 0.4;
+}
+
+.pipeline-node--running {
+  border-color: #ef4444;
+  opacity: 1;
+  animation: pulse-border 1.5s ease-in-out infinite;
+}
+
+.pipeline-node--success {
+  border-color: #22c55e;
+  opacity: 1;
+}
+
+.pipeline-node--error {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  opacity: 1;
+}
+
+/* Pulse animation for running nodes */
+@keyframes pulse-border {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 8px 3px rgba(239, 68, 68, 0.2);
+  }
+}
+
+/* Node content */
+.pipeline-node__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h, #f5f1ff);
+  margin-bottom: 2px;
+}
+
+.pipeline-node__model {
+  font-size: 11px;
+  color: var(--glow, #e0aaff);
+  margin-top: 4px;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.pipeline-node__detail {
+  font-size: 11px;
+  color: var(--text, #c4b5d4);
+  margin-top: 6px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Arrow between nodes */
+.pipeline-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  color: var(--glow, #e0aaff);
+  opacity: 0.5;
+}
+
+/* Responsive: hide panel on small screens */
+@media (max-width: 768px) {
+  .pipeline-panel {
+    display: none;
+  }
+}
